@@ -40,7 +40,7 @@ function handleCredentialDeselected(credentialType: string) {
 
 function handleApply() {
 	isSubmitted.value = true;
-	store.resolveConfirmation(props.requestId);
+	store.resolveConfirmation(props.requestId, 'approved');
 	const credentials: Record<string, string> = {};
 	for (const [type, id] of Object.entries(selections.value)) {
 		if (id) credentials[type] = id;
@@ -51,7 +51,7 @@ function handleApply() {
 function handleLater() {
 	isSubmitted.value = true;
 	isDeferred.value = true;
-	store.resolveConfirmation(props.requestId);
+	store.resolveConfirmation(props.requestId, 'denied');
 	void store.confirmAction(props.requestId, false);
 }
 </script>
